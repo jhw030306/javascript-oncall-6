@@ -15,3 +15,11 @@ export async function InputWeekWorkers() {
 
   return weekWorkers;
 }
+
+export async function InputHolidayWorkers() {
+  const holidayWorkers = await Console.readLineAsync(
+    "휴일 비상 근무 순번대로 사원 닉네임을 입력하세요.\n"
+  );
+
+  return holidayWorkers;
+}
