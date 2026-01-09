@@ -1,14 +1,9 @@
-import {
-  InputDays,
-  InputHolidayWorkers,
-  InputWeekWorkers,
-} from "./view/inputView.js";
-import { Console } from "@woowacourse/mission-utils";
+import OnCallController from "./controller/onCallController";
+
 class App {
   async run() {
-    const days = await InputDays();
-    const weekWorkers = await InputWeekWorkers();
-    const holidayWorkers = await InputHolidayWorkers();
+    const controller = new OnCallController();
+    await controller.start();
   }
 }
 
