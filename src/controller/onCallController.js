@@ -18,6 +18,7 @@ class OnCallController {
     const days = await InputDays();
     const { month, week } = MonthAndWeek(days);
     const createMonth = CreateMonth(month, week);
+    console.log(createMonth);
   }
 }
 

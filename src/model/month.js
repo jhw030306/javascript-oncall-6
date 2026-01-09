@@ -1,20 +1,28 @@
-import { MonthLength, WEEKS } from "./monthRule";
+import {
+  MonthLength,
+  WEEKS,
+  isWeekend,
+  isHoliday,
+} from "./monthRule";
 
 export function MonthAndWeek(days) {
   const [month, week] = days.split(",");
   return { month: Number(month), week };
 }
 
-export function CreateMonth(month, week) {
-  const weeks = WEEKS;
+export function CreateMonth(month, startWeek) {
   const monthLength = MonthLength(month);
-  const startWeek = weeks.indexOf(week);
+  const startIndex = WEEKS.indexOf(startWeek);
   const result = [];
 
   for (let i = 0; i < monthLength; i++) {
+    const date = i + 1;
+    const week = WEEKS[(startIndex + i) % 7];
+
     result.push({
-      date: i + 1,
-      week: weeks[(startWeek + i) % 7],
+      date,
+      week,
+      isHoliday: isWeekend(week) || isHoliday(month, date),
     });
   }
 
